@@ -323,10 +323,6 @@ export default function Home() {
               Os cinco primeiros compradores com pagamento aprovado participarão
               de uma reunião exclusiva da mentoria da Dra. Hanna Bezerra.
             </p>
-            <span className="bonus-fineprint">
-              Uma participação por pessoa. Detalhes compartilhados no grupo do
-              evento.
-            </span>
           </div>
           <span className="bonus-number" aria-hidden="true">
             05
