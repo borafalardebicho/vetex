@@ -1,5 +1,17 @@
 # Validação da implementação
 
+## Revisão de conteúdo, depoimentos e paleta
+
+Verificações da revisão em 23/12/2026:
+
+- Build de produção e TypeScript aprovados.
+- Os oito testes de navegador existentes passaram em desktop e celular, incluindo inscrição, Pix, confirmação, replay posterior e mudança de lote, com a API simulada.
+- Verificação adicional em 1440, 390 e 360 pixels: quatro prints carregados, abertura individual dos depoimentos, fechamento por Escape e botão, restauração de foco e ausência de rolagem horizontal.
+- Revisão visual das capturas da landing e dos depoimentos em desktop e celular; prints exibidos integralmente, sem recorte.
+- Escopo visual e editorial confirmado em `docs/escopo.md`. Glossário existente continua aplicável; a revisão não exige novo ADR.
+
+## Implementação inicial
+
 Verificações realizadas em 23/12/2026:
 
 - Build de produção e TypeScript da nova aplicação: aprovados.

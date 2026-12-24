@@ -1,13 +1,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&display=swap');
 
 :root {
-  --paper: #f7f6ef;
-  --ink: #213d31;
-  --muted: #687367;
-  --line: #d9ded2;
-  --lime: #dce9b1;
-  --cream: #f0efdf;
-  --orange: #b86439;
+  --paper: #faf6f3;
+  --ink: #631c27;
+  --muted: #796368;
+  --line: #e3d2d3;
+  --blush: #eed9d9;
+  --cream: #f2e7e2;
+  --accent: #873847;
   --display: 'Manrope', sans-serif;
   --body: 'DM Sans', sans-serif;
 }
@@ -50,11 +50,11 @@ a:focus-visible,
 button:focus-visible,
 summary:focus-visible,
 input:focus-visible {
-  outline: 3px solid #a66538;
+  outline: 3px solid #873847;
   outline-offset: 5px;
 }
 ::selection {
-  background: var(--lime);
+  background: var(--blush);
   color: var(--ink);
 }
 img {
@@ -140,7 +140,7 @@ em {
   color: var(--paper);
 }
 .button-dark:hover {
-  background: #34543e;
+  background: #7a2937;
 }
 .button-outline {
   border-color: var(--line);
@@ -169,7 +169,7 @@ em {
 .announcement {
   text-align: center;
   background: var(--ink);
-  color: #f5f7df;
+  color: #faf6f3;
   font-size: 9px;
   letter-spacing: 2px;
   padding: 11px 20px;
@@ -217,7 +217,7 @@ em {
   font-size: 11px;
 }
 .header nav a:hover {
-  color: var(--orange);
+  color: var(--accent);
 }
 .header-cta {
   font-size: 11px;
@@ -252,7 +252,7 @@ em {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  box-shadow: 0 0 0 4px #e6eada;
+  box-shadow: 0 0 0 4px #f0dfe0;
 }
 .hero-description {
   font-size: 15px;
@@ -315,7 +315,7 @@ em {
   bottom: 2%;
   left: 3%;
   border-radius: 48% 48% 40% 40%;
-  background: #e6e8d5;
+  background: #edddda;
   overflow: hidden;
 }
 .portrait img {
@@ -328,7 +328,7 @@ em {
 }
 .portrait-orbit {
   position: absolute;
-  border: 1px solid #b5bfa7;
+  border: 1px solid #c7a2a7;
   border-radius: 50%;
   width: 94%;
   height: 76%;
@@ -343,7 +343,7 @@ em {
   top: -26px;
   font-size: 100px;
   line-height: 1;
-  color: #b8c88f;
+  color: #bd8f97;
   z-index: 2;
 }
 .portrait-note {
@@ -359,7 +359,7 @@ em {
 }
 .note-line {
   display: block;
-  border-bottom: 1px solid #8e9b7e;
+  border-bottom: 1px solid #ab7882;
   width: 60px;
   margin: 0 0 7px 29px;
   transform: rotate(-25deg);
@@ -374,13 +374,13 @@ em {
   background: var(--paper);
   padding: 15px 22px 15px 13px;
   border-radius: 8px;
-  box-shadow: 0 10px 40px #283e3110;
+  box-shadow: 0 10px 40px #631c2710;
   z-index: 4;
 }
 .teacher-monogram {
   font-family: Georgia, serif;
   font-style: italic;
-  background: var(--lime);
+  background: var(--blush);
   border-radius: 50%;
   width: 42px;
   height: 42px;
@@ -420,7 +420,7 @@ em {
 .topic-band i {
   font-style: normal;
   font-size: 23px;
-  color: #8b9a69;
+  color: #99616c;
   line-height: 1;
 }
 .experience {
@@ -431,6 +431,10 @@ em {
 }
 .experience .eyebrow {
   margin-top: 6px;
+}
+.experience h2 {
+  font-size: clamp(30px, 2.8vw, 42px);
+  letter-spacing: -1.5px;
 }
 .experience-copy > p + p {
   margin-top: 19px;
@@ -467,7 +471,7 @@ em {
   margin-top: 10px;
 }
 .program-section {
-  background: #edf0e4;
+  background: #f3e9e6;
 }
 .section-heading {
   display: flex;
@@ -490,11 +494,11 @@ em {
   align-items: flex-start;
   gap: 20px;
   padding: 30px 0;
-  border-top: 1px solid #cdd5c2;
+  border-top: 1px solid #dfc8cb;
 }
 .theme-number {
   font-size: 10px;
-  color: #7c8a70;
+  color: #95616c;
   padding-top: 6px;
 }
 .theme h3 {
@@ -510,14 +514,14 @@ em {
   margin-left: auto;
   font-size: 20px;
   line-height: 1.5;
-  color: #7f916b;
+  color: #95616c;
 }
 .schedule {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 25px;
-  border-top: 1px solid #cdd5c2;
+  border-top: 1px solid #dfc8cb;
   margin-top: 35px;
   padding-top: 35px;
 }
@@ -558,7 +562,7 @@ em {
 .teacher-visual {
   position: relative;
   isolation: isolate;
-  background: #e9e8d7;
+  background: #edddda;
   border-radius: 160px 160px 10px 10px;
   height: 490px;
   overflow: hidden;
@@ -574,7 +578,7 @@ em {
   position: absolute;
   top: 3px;
   left: 20px;
-  color: #d0d5be;
+  color: #dcc2c4;
   font-family: Georgia, serif;
   font-style: italic;
   font-size: 120px;
@@ -587,7 +591,7 @@ em {
   padding: 15px;
   text-align: center;
   background: var(--ink);
-  color: #eef3dc;
+  color: #faf0ec;
   font-size: 8px;
   letter-spacing: 1.6px;
 }
@@ -609,7 +613,97 @@ em {
 }
 .signature span {
   margin-left: 20px;
-  color: #8f9a7b;
+  color: #a26f79;
+}
+.testimonials {
+  background: var(--cream);
+  margin-bottom: 80px;
+}
+.testimonials .section-heading {
+  gap: 30px;
+}
+.testimonials .section-heading > p {
+  max-width: 260px;
+}
+.testimonial-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+.testimonial-card {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: left;
+}
+.testimonial-card:hover {
+  border-color: var(--ink);
+}
+.testimonial-image {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 330px;
+  width: 100%;
+}
+.testimonial-image img {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.testimonial-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  margin-top: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  font-size: 12px;
+}
+.testimonial-caption > span {
+  font-size: 20px;
+}
+.testimonials-note {
+  font-size: 12px;
+  color: var(--muted);
+  max-width: 700px;
+  margin-top: 25px;
+}
+.testimonial-dialog {
+  width: min(1000px, calc(100% - 32px));
+  max-height: 90dvh;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+}
+.testimonial-dialog::backdrop {
+  background: #280b10c9;
+}
+body:has(.testimonial-dialog[open]) {
+  overflow: hidden;
+}
+.testimonial-dialog-content {
+  padding: 16px;
+}
+.testimonial-dialog form {
+  position: sticky;
+  top: 0;
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: 12px;
+}
+.testimonial-dialog img {
+  display: block;
+  width: 100%;
 }
 .bonus {
   background: var(--ink);
@@ -624,13 +718,13 @@ em {
 }
 .bonus-symbol {
   font-size: 100px;
-  color: var(--lime);
+  color: var(--blush);
   line-height: 1;
   align-self: flex-start;
   margin-top: 22px;
 }
 .bonus .eyebrow {
-  color: var(--lime);
+  color: var(--blush);
   font-size: 9px;
   margin-bottom: 18px;
 }
@@ -641,12 +735,12 @@ em {
 .bonus > div > p:not(.eyebrow) {
   font-size: 13px;
   max-width: 470px;
-  color: #d2dacb;
+  color: #ead3d6;
   margin: 20px 0 12px;
 }
 .bonus-fineprint {
   font-size: 9px;
-  color: #bdc9b7;
+  color: #dcbfc4;
   display: block;
   max-width: 440px;
 }
@@ -656,7 +750,7 @@ em {
   right: 35px;
   font-size: 200px;
   line-height: 1;
-  color: #bad09b15;
+  color: #eed9d915;
   top: 55px;
   pointer-events: none;
 }
@@ -681,7 +775,7 @@ em {
 .tiny-flower {
   font-size: 47px;
   line-height: 1;
-  color: #9aaa7f;
+  color: #a8737e;
 }
 .offer-reminder p {
   font-size: 11px;
@@ -693,11 +787,11 @@ em {
   color: var(--ink);
 }
 .offer-card {
-  border: 1px solid #c7d1bb;
+  border: 1px solid #d9bcc1;
   border-radius: 12px;
   padding: 32px;
-  background: #fcfcf6;
-  box-shadow: 0 18px 50px #233b3006;
+  background: #fffcfa;
+  box-shadow: 0 18px 50px #631c2706;
 }
 .card-top {
   display: flex;
@@ -720,7 +814,7 @@ em {
 }
 .discount-label {
   font-size: 10px;
-  color: #687b48;
+  color: #873847;
   margin-top: 28px;
   margin-bottom: -15px;
 }
@@ -756,18 +850,18 @@ em {
 }
 .check-list li:before {
   content: '✓';
-  color: #7d915f;
+  color: #99616c;
   margin-right: 12px;
 }
 .replay-note {
   display: flex;
   gap: 14px;
   padding: 15px;
-  background: #edf1e2;
+  background: #f2e4e5;
   margin-bottom: 22px;
   border-radius: 5px;
   font-size: 11px;
-  color: #536248;
+  color: #75434e;
 }
 .replay-note > span {
   font-size: 27px;
@@ -820,7 +914,7 @@ em {
 }
 .faq-index {
   font-size: 9px;
-  color: #8a9481;
+  color: #946b74;
 }
 .faq-plus {
   margin-left: auto;
@@ -838,7 +932,7 @@ em {
   line-height: 1.9;
 }
 .closing {
-  background: var(--lime);
+  background: var(--blush);
   text-align: center;
   padding: 65px 24px;
 }
@@ -905,7 +999,7 @@ em {
 }
 .checkout-card {
   border: 1px solid var(--line);
-  background: #fcfcf6;
+  background: #fffcfa;
   border-radius: 12px;
   padding: 28px;
 }
@@ -925,7 +1019,7 @@ em {
   font-weight: 500;
 }
 .form-field input {
-  border: 1px solid #cad3c0;
+  border: 1px solid #d9bfc4;
   background: transparent;
   border-radius: 5px;
   padding: 11px 12px;
@@ -934,7 +1028,7 @@ em {
   color: var(--ink);
 }
 .form-field input::placeholder {
-  color: #9a9f91;
+  color: #9b858a;
 }
 .replay-choice {
   border: 1px solid var(--line);
@@ -985,8 +1079,8 @@ em {
   cursor: pointer;
 }
 .billing-buttons label:has(input:checked) {
-  background: #e8edda;
-  border-color: #7e9165;
+  background: #f0dfe0;
+  border-color: #a26f79;
 }
 .billing-buttons input {
   accent-color: var(--ink);
@@ -1017,7 +1111,7 @@ em {
 .info-message {
   font-size: 12px;
   padding: 16px;
-  background: #eaf0dc;
+  background: #f2e4e5;
   border-radius: 5px;
   margin: 18px 0;
 }
@@ -1036,7 +1130,7 @@ em {
 }
 .checkout-summary li:before {
   content: '↗';
-  color: #879b67;
+  color: #99616c;
   margin-right: 10px;
 }
 .order-page {
@@ -1097,7 +1191,7 @@ em {
   width: 55px;
   height: 55px;
   border-radius: 50%;
-  background: var(--lime);
+  background: var(--blush);
   display: grid;
   place-items: center;
   font-size: 27px;
@@ -1126,6 +1220,9 @@ em {
   }
 }
 @media (max-width: 1100px) {
+  .testimonial-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .wrap {
     width: calc(100% - 64px);
   }
@@ -1172,6 +1269,15 @@ em {
   }
 }
 @media (max-width: 760px) {
+  .testimonials {
+    margin-bottom: 55px;
+  }
+  .testimonial-grid {
+    grid-template-columns: 1fr;
+  }
+  .testimonial-image {
+    height: 400px;
+  }
   .wrap {
     width: calc(100% - 40px);
   }

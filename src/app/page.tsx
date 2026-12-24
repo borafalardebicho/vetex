@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Brand } from '@/components/brand';
 import { OfferSection } from '@/components/offer';
+import { Testimonials } from '@/components/testimonials';
 
 const themes = [
   [
@@ -106,9 +107,8 @@ export default function Home() {
               começa no <em>olhar.</em>
             </h1>
             <p className="hero-description">
-              Dois encontros com a Dra. Hanna Bezerra para conectar raciocínio
-              clínico, nutrição funcional e modulação intestinal à sua prática
-              veterinária.
+              Dois encontros que podem mudar a forma como você enxerga, conduz e
+              transforma a vida dos seus pacientes.
             </p>
             <Link className="button button-dark" href="#inscricao">
               Quero viver essa experiência <span aria-hidden="true">↗</span>
@@ -179,24 +179,19 @@ export default function Home() {
           <div>
             <p className="eyebrow">A EXPERIÊNCIA VETEX</p>
             <h2>
-              Mais conexões.
-              <br />
-              Mais <em>possibilidades.</em>
+              A saúde não se resume à ausência de sintomas. E o cuidado não precisa
+              se limitar a <em>silenciá-los.</em>
             </h2>
           </div>
           <div className="experience-copy">
             <p className="lead">
-              Cada paciente tem uma história. Aprender a conectar os seus sinais
-              abre novas possibilidades de cuidado.
+              Dois encontros para explorar uma abordagem que vai além do controle
+              dos sinais clínicos, conectando diferentes aspectos da saúde e
+              ampliando as possibilidades terapêuticas.
             </p>
             <p>
-              O VETEX é um espaço para aprofundar esse olhar. Ao longo de dois
-              encontros, vamos explorar conceitos, discutir casos e aproximar a
-              visão integrativa da rotina do consultório.
-            </p>
-            <p>
-              Para veterinários e estudantes que querem seguir aprendendo, fazer
-              boas perguntas e ampliar seu repertório clínico.
+              Um espaço para desenvolver o raciocínio, questionar padrões e
+              construir uma prática veterinária mais integrativa e individualizada.
             </p>
           </div>
           <div className="experience-facts">
@@ -310,6 +305,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <Testimonials />
 
         <section className="bonus wrap" aria-labelledby="bonus-title">
           <div className="bonus-symbol" aria-hidden="true">
