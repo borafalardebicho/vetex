@@ -563,30 +563,16 @@ em {
   position: relative;
   isolation: isolate;
   background: #edddda;
-  border-radius: 160px 160px 10px 10px;
-  height: 490px;
+  border-radius: 12px;
   overflow: hidden;
 }
 .teacher-visual > img {
-  position: absolute;
-  max-width: none;
-  width: 190%;
-  left: -43%;
-  bottom: -11%;
-}
-.teacher-watermark {
-  position: absolute;
-  top: 3px;
-  left: 20px;
-  color: #dcc2c4;
-  font-family: Georgia, serif;
-  font-style: italic;
-  font-size: 120px;
-  letter-spacing: -6px;
+  display: block;
+  width: 100%;
+  height: auto;
 }
 .visual-label {
-  position: absolute;
-  bottom: 0;
+  display: block;
   width: 100%;
   padding: 15px;
   text-align: center;
@@ -1453,10 +1439,6 @@ body:has(.testimonial-dialog[open]) {
     max-width: 430px;
     width: 100%;
     margin: auto;
-    height: 450px;
-  }
-  .teacher-watermark {
-    font-size: 115px;
   }
   .teacher-copy {
     max-width: 500px;
@@ -1576,9 +1558,6 @@ body:has(.testimonial-dialog[open]) {
   }
   .announcement {
     font-size: 6px;
-  }
-  .teacher-visual {
-    height: 375px;
   }
   .offer-card {
     padding: 20px;

@@ -49,7 +49,8 @@ O link do grupo fará parte do template aprovado no WhatsApp. As orientações d
 Alterações confirmadas em 23/12/2026:
 
 - Atualizar a descrição inicial para “Dois encontros que podem mudar a forma como você enxerga, conduz e transforma a vida dos seus pacientes.”
-- Substituir o texto da experiência pela nova abordagem integrativa e individualizada, usando “A saúde não se resume à ausência de sintomas. E o cuidado não precisa se limitar a silenciá-los.” como título.
+- Substituir o texto da experiência pela nova abordagem integrativa e individualizada, usando “Um raciocínio mais humano e refinado” como título. O corpo começa com “A saúde não se resume à ausência de sintomas. E o cuidado não precisa se limitar a silenciá-los.”, seguido dos parágrafos sobre os dois encontros e o desenvolvimento do raciocínio.
 - Aplicar o bordô escuro `#631C27`, correspondente a `hsl(351 56% 25%)` da página Bora Falar de Bicho, à landing page, inscrição e confirmação, com fundos e detalhes em tons complementares.
 - Exibir os quatro prints fornecidos de edições anteriores depois da professora e antes do bônus/oferta, preservando o conteúdo integral e permitindo ampliação.
 - Contextualizar os relatos como experiências de edições anteriores e explicitar o replay opcional com um ano de acesso nesta edição, pois um depoimento pede acesso vitalício.
+- Exibir a imagem da professora inteira e proporcional, com a legenda abaixo, sem ampliação ou deslocamento que corte a foto.
