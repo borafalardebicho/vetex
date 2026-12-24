@@ -23,18 +23,14 @@ npm run test:e2e
 
 ## Configuração no bfdb-api
 
-Além das configurações existentes de banco, Asaas e WhatsApp:
+A API utiliza as configurações existentes de banco, Asaas, WhatsApp e e-mail. Não há novas variáveis de ambiente para o VETEX no backend; as inscrições ficam disponíveis após a publicação.
+
+Configure somente no frontend:
 
 ```dotenv
-# Habilitar explicitamente quando a oferta puder receber pagamentos.
-VETEX_SALES_ENABLED=false
-# URL pública desta aplicação, usada no e-mail de confirmação.
-VETEX_PUBLIC_URL=https://seu-dominio-vetex
-# Habilitar SOMENTE após aprovação/publicação do template com o convite correto.
-VETEX_WELCOME_TEMPLATE_READY=false
+BFDB_API_URL=https://dominio-da-api
+NEXT_PUBLIC_SITE_URL=https://dominio-do-vetex
 ```
-
-No frontend, configure `NEXT_PUBLIC_SITE_URL` para o mesmo domínio e `BFDB_API_URL` para o backend.
 
 Aplicar a migration `20261223190000_vetex_orders` no banco do `bfdb-api` antes da publicação do backend. Ela cria tabelas próprias e não altera tabelas de pagamentos ou consultas. Execute o processo de migrations já adotado nesse projeto.
 
@@ -45,12 +41,12 @@ O endpoint autenticado existente `POST /webhook/asaas/charge` encaminha referên
 - O template acordado é **`vetex_2027_welcome`**, idioma `pt_BR`.
 - O convite do grupo deve estar no texto ou botão fixo do template. A integração atual não envia parâmetros variáveis; se o template aprovado exigir parâmetros, ajustar seu contrato antes de ativar.
 - Cada comprador aprovado gera uma notificação persistida, uma única vez, com status `PROGRAMMED`. Pix pendente, expirado e compra adicional de replay não criam outro convite.
-- Com `VETEX_WELCOME_TEMPLATE_READY=true`, um job de produção despacha até 50 pendências por minuto, reaproveitando a infraestrutura de WhatsApp. As falhas do provedor entram no fluxo de retentativas já existente.
-- Para despachar a fila manualmente, usar `POST /admin/vetex/welcome/dispatch` com autenticação de administrador. A flag de ativação também vale nesse endpoint.
-- Sem template pronto, as compras continuam registradas e os convites aguardam. A confirmação informa que o convite chegará pelo WhatsApp quando as orientações forem liberadas.
+- Um job de produção despacha automaticamente até 50 pendências por minuto, reaproveitando a infraestrutura de WhatsApp. As falhas do provedor entram no fluxo de retentativas já existente.
+- Para despachar a fila manualmente e reenviar convites com status `FAILED`, usar `POST /admin/vetex/welcome/dispatch` com autenticação de administrador. Esse reenvio permite recuperar falhas depois de disponibilizar o template.
+- Enquanto o template não estiver disponível na Meta, o provedor pode recusar o envio. As compras continuam registradas; os erros seguem o tratamento existente de notificações e podem ser reenviados pelo endpoint administrativo após a aprovação do template.
 - Meet, PDFs, informações da reunião da mentoria e liberação manual do replay na Kiwify são comunicados pelo grupo. Configure **um ano completo a partir da liberação do acesso de cada comprador** na Kiwify.
 
-A listagem protegida `GET /admin/vetex/buyers` informa posição, contato, pedidos, status, replay e identificador da notificação. Posições 1 a 5 recebem o bônus da mentoria. O link individual de confirmação da inscrição deve ser guardado pelo comprador e também é enviado por e-mail quando `VETEX_PUBLIC_URL` e o serviço de e-mail estiverem configurados.
+A listagem protegida `GET /admin/vetex/buyers` informa posição, contato, pedidos, status, replay e identificador da notificação. Posições 1 a 5 recebem o bônus da mentoria. O comprador deve guardar o link individual da confirmação exibida ao finalizar a compra, usado também para adicionar o replay posteriormente. O e-mail confirma os dados e direitos da compra e informa que o convite será recebido pelo WhatsApp.
 
 ## Regras de cobrança
 
@@ -68,7 +64,7 @@ A listagem protegida `GET /admin/vetex/buyers` informa posição, contato, pedid
 No `bfdb-api`, depois de aplicar o schema num banco isolado:
 
 ```sh
-VETEX_TEST_DATABASE_URL=postgresql://... PAYMENT_TEST_DATABASE_URL=postgresql://... npx jest --runInBand src/modules/vetex src/modules/webhook/asaas-vetex-isolation.spec.ts src/modules/payment
+PAYMENT_TEST_DATABASE_URL=postgresql://... npx jest --runInBand src/modules/vetex src/modules/webhook/asaas-vetex-isolation.spec.ts src/modules/payment
 ```
 
 Os testes de navegador usam respostas simuladas, e os testes de integração usam gateway simulado com PostgreSQL real. Nenhum deles cria cobranças reais ou envia notificações.
