@@ -33,3 +33,9 @@ Mensagem de boas-vindas enviada pelo WhatsApp ao comprador aprovado, contendo o 
 
 **Materiais da imersão**:
 PDFs exclusivos e materiais apresentados nas aulas, incluídos na inscrição.
+
+**PIX da inscrição**:
+Cobrança PIX da imersão ou de seu replay, com validade de 30 minutos a partir da emissão. O vencimento sem pagamento não dá direito à participação nem aos benefícios de compra.
+
+**Lembrete de PIX**:
+Mensagem de WhatsApp enviada quando se passam 15 minutos da emissão de um PIX ainda pendente, com acesso ao mesmo pagamento para sua conclusão.

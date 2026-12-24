@@ -28,4 +28,16 @@ Os gateways de cobrança, e-mail e WhatsApp foram simulados nos testes. Não hou
 
 O histórico anterior de migrations do bfdb-api falha ao reconstruir um banco completamente vazio em `20260101000000_add_observations_to_models`, por ausência de `PrescriptionModel`. Essa limitação preexistente não foi alterada; a migration nova do VETEX foi verificada independentemente.
 
-Antes de operar: publicar frontend e backend, aplicar a migration, configurar URLs e habilitar as vendas. Após aprovar o template `vetex_2027_welcome` com o convite correto, habilitar seu despacho. A liberação do replay na Kiwify é manual, com um ano completo de acesso por comprador.
+Antes de operar: publicar frontend e backend, aplicar a migration, configurar URLs e habilitar as vendas. Após aprovar o template `vetex_2017_welcome` com o convite correto, habilitar seu despacho. A liberação do replay na Kiwify é manual, com um ano completo de acesso por comprador.
+
+## Validade e lembrete PIX
+
+Verificações em 23/12/2026:
+
+- 79 testes de backend aprovados, incluindo pagamentos de consultas, isolamento do webhook, validade PIX VETEX, envio concorrente, recuperação da fila, limite de tentativas e tratamento de entrega incerta.
+- PostgreSQL descartável com schema anterior aos campos PIX: migration `20261223230000_vetex_pix_expiry` aplicada com sucesso. Nenhuma alteração no banco de produção.
+- 14 testes de navegador aprovados em desktop e celular: link público com QR existente, confirmação, vencimento e ocultação do código no prazo mesmo com falha de consulta, além dos fluxos anteriores de inscrição e replay.
+- Build de produção de frontend e backend aprovados; TypeScript de produção e ESLint dos arquivos de backend envolvidos aprovados.
+- Asaas, WhatsApp e e-mail simulados: sem cobranças nem mensagens reais.
+
+Para publicar esta mudança, aplicar a nova migration antes do backend, publicar o frontend e manter o processo de produção executando os jobs por minuto. O botão URL aprovado de `vetex_2027_pix` precisa ter a base `https://vetex.borafalardebicho.com/pix/` seguida da variável. O identificador enviado é o UUID do pedido VETEX.

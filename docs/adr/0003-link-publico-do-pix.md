@@ -1,0 +1,3 @@
+# Separar o link de pagamento do acompanhamento da inscrição
+
+O botão do lembrete de PIX usa o UUID do pedido em `/pix/id`, com uma resposta limitada a valor, status, prazo e QR Code existente. O token pessoal de acompanhamento continua separado porque também permite consultar benefícios e contratar replay; usar esse token no botão ampliaria desnecessariamente o acesso de quem recebe ou compartilha o lembrete. O backend mantém a cobrança dinâmica Asaas existente e cancela os novos PIX VETEX pendentes ao vencerem, aceitando o atraso operacional do job em vez de migrar a conciliação para QR estático, que só gera a cobrança no recebimento.
