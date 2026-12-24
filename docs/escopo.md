@@ -15,7 +15,7 @@ Escopo confirmado na entrevista, com a ressalva de que o replay deve oferecer um
 - 30/01/2027: 13h às 17h, horário de Brasília.
 - Inscrição: R$180.
 - Replay opcional, adicional à inscrição: R$180, hospedado na Kiwify, com um ano de acesso a partir da liberação do seu acesso.
-- Convite para o grupo enviado por notificação no WhatsApp após a aprovação, usando o template `vetex_2027_welcome`. O template ainda não está pronto; as mensagens ficam pendentes até sua ativação.
+- Convite para o grupo enviado por notificação no WhatsApp após a aprovação, usando o template `vetex_2017_welcome`. O template foi confirmado como aprovado, sem variáveis.
 - Orientações de acesso compartilhadas pelo grupo de WhatsApp do evento. Não prometer matrícula automática na Kiwify.
 - Manter interação com Hanna pelo chat, PDFs exclusivos e materiais apresentados nas aulas.
 - Não transportar outros bônus antigos para a nova VETEX. Preservar as promessas existentes do curso Terreno Biológico.
@@ -54,3 +54,12 @@ Alterações confirmadas em 23/12/2026:
 - Exibir os quatro prints fornecidos de edições anteriores depois da professora e antes do bônus/oferta, preservando o conteúdo integral e permitindo ampliação.
 - Contextualizar os relatos como experiências de edições anteriores e explicitar o replay opcional com um ano de acesso nesta edição, pois um depoimento pede acesso vitalício.
 - Exibir a imagem da professora inteira e proporcional, com a legenda abaixo, sem ampliação ou deslocamento que corte a foto.
+
+## Validade e recuperação do PIX
+
+- Somente novos PIX VETEX valem 30 minutos; PIX de consultas e cobranças existentes são preservados.
+- Lembrete `vetex_2027_pix` a partir dos 15 minutos, somente se pendente e antes de vencer, com UUID do pedido no botão URL.
+- `/pix/id` mostra o mesmo QR já gerado, ou a confirmação se pago, ou o vencimento com retorno à inscrição.
+- Boas-vindas aprovadas usam `vetex_2017_welcome`, sem variáveis.
+- Remover “Uma participação por pessoa. Detalhes compartilhados no grupo do evento.” da landing.
+- O cancelamento no Asaas é processado a cada minuto, pois a cobrança dinâmica atual não permite definir validade de 30 minutos diretamente no provedor.

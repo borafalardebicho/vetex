@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { type Order, money } from '@/lib/types';
 
 const labels: Record<string, string> = {
+  EXPIRED:
+    'PIX expirado. Inicie uma nova inscrição para gerar outro pagamento.',
   CREATING:
     'Estamos preparando seu pagamento. Aguarde a confirmação antes de iniciar outra tentativa.',
   PENDING: 'Aguardando pagamento.',
@@ -39,6 +41,12 @@ export function OrderStatus({ token }: { token: string }) {
   const [error, setError] = useState('');
   const [copied, setCopied] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [now, setNow] = useState(0);
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(timer);
+  }, []);
   const load = useCallback(async () => {
     setBusy(true);
     try {
@@ -93,8 +101,15 @@ export function OrderStatus({ token }: { token: string }) {
         )}
       </div>
     );
-  const invoice = safeInvoice(order.invoiceUrl);
-  const terminal = ['FAILED', 'DELETED', 'REFUNDED'].includes(order.status);
+  const expired =
+    !order.paid &&
+    (order.status === 'EXPIRED' ||
+      (!!order.pixExpiresAt &&
+        new Date(order.pixExpiresAt).getTime() <= now &&
+        ['CREATING', 'PENDING', 'OVERDUE', 'DELETED'].includes(order.status)));
+  const invoice = expired ? null : safeInvoice(order.invoiceUrl);
+  const terminal =
+    expired || ['FAILED', 'DELETED', 'REFUNDED'].includes(order.status);
   return (
     <>
       <div className="order-state" aria-hidden="true">
@@ -110,6 +125,8 @@ export function OrderStatus({ token }: { token: string }) {
             <br />
             <em>Nos vemos no VETEX!</em>
           </>
+        ) : expired ? (
+          <>PIX expirado.</>
         ) : (
           <>
             Falta pouco para
@@ -132,7 +149,8 @@ export function OrderStatus({ token }: { token: string }) {
         <p className="order-status-label" role="status">
           {order.paid
             ? 'Pagamento aprovado.'
-            : (labels[order.status] ?? 'Aguardando atualização do pagamento.')}
+            : (labels[expired ? 'EXPIRED' : order.status] ??
+              'Aguardando atualização do pagamento.')}
         </p>
         {error && (
           <p role="alert" className="error-message">
@@ -183,7 +201,7 @@ export function OrderStatus({ token }: { token: string }) {
           </>
         ) : (
           <>
-            {order.pix && (
+            {order.pix && !expired && (
               <>
                 <img
                   className="pix-image"
@@ -200,7 +218,7 @@ export function OrderStatus({ token }: { token: string }) {
                   {copied ? 'Código copiado ✓' : 'Copiar código Pix'}
                 </button>
                 <p className="checkout-fineprint">
-                  Validade informada pelo Asaas:{' '}
+                  PIX válido até:{' '}
                   {new Intl.DateTimeFormat('pt-BR', {
                     dateStyle: 'short',
                     timeStyle: 'short',
