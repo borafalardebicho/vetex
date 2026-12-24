@@ -53,3 +53,4 @@ Alterações confirmadas em 23/12/2026:
 - Aplicar o bordô escuro `#631C27`, correspondente a `hsl(351 56% 25%)` da página Bora Falar de Bicho, à landing page, inscrição e confirmação, com fundos e detalhes em tons complementares.
 - Exibir os quatro prints fornecidos de edições anteriores depois da professora e antes do bônus/oferta, preservando o conteúdo integral e permitindo ampliação.
 - Contextualizar os relatos como experiências de edições anteriores e explicitar o replay opcional com um ano de acesso nesta edição, pois um depoimento pede acesso vitalício.
+- Exibir a imagem da professora inteira e proporcional, com a legenda abaixo, sem ampliação ou deslocamento que corte a foto.

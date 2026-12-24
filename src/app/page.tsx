@@ -271,9 +271,6 @@ export default function Home() {
 
         <section className="teacher section wrap" id="hanna">
           <div className="teacher-visual">
-            <span className="teacher-watermark" aria-hidden="true">
-              hanna.
-            </span>
             <Image
               src="/images/hanna-portrait.png"
               alt="Hanna Bezerra com um de seus pacientes"
