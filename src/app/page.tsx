@@ -179,12 +179,15 @@ export default function Home() {
           <div>
             <p className="eyebrow">A EXPERIÊNCIA VETEX</p>
             <h2>
-              A saúde não se resume à ausência de sintomas. E o cuidado não precisa
-              se limitar a <em>silenciá-los.</em>
+              Um raciocínio mais <em>humano e refinado</em>
             </h2>
           </div>
           <div className="experience-copy">
             <p className="lead">
+              A saúde não se resume à ausência de sintomas. E o cuidado não precisa
+              se limitar a silenciá-los.
+            </p>
+            <p>
               Dois encontros para explorar uma abordagem que vai além do controle
               dos sinais clínicos, conectando diferentes aspectos da saúde e
               ampliando as possibilidades terapêuticas.
