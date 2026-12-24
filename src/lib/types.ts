@@ -17,6 +17,7 @@ export type Order = {
   hasReplay: boolean;
   billingType: 'PIX' | 'CREDIT_CARD';
   invoiceUrl: string | null;
+  pixExpiresAt: string | null;
   pix: { encodedImage: string; payload: string; expirationDate: string } | null;
   mentoring: boolean;
   whatsappWelcomeStatus: string | null;
@@ -29,3 +30,8 @@ export const money = (cents: number) =>
     currency: 'BRL',
     maximumFractionDigits: 0,
   }).format(cents / 100);
+
+export type PixPayment = Pick<
+  Order,
+  'status' | 'paid' | 'amountCents' | 'pixExpiresAt' | 'pix'
+>;

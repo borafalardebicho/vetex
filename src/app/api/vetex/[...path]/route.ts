@@ -11,7 +11,7 @@ async function proxy(
     (req.method === 'GET' &&
       (path.join('/') === 'offer' ||
         (path.length === 2 &&
-          path[0] === 'orders' &&
+          ['orders', 'pix'].includes(path[0]) &&
           /^[a-f0-9-]{36}$/i.test(path[1])))) ||
     (req.method === 'POST' && path.join('/') === 'checkout');
   if (!allowed)

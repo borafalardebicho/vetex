@@ -183,3 +183,117 @@ test('does not submit an outdated discounted value after the lot changes', async
   await expect(page.locator('.checkout-total')).toContainText('180');
   await expect(page).toHaveURL('/inscricao');
 });
+
+test('WhatsApp PIX link shows the existing QR and switches to confirmation without creating a payment', async ({
+  page,
+}) => {
+  let approved = false;
+  let checkouts = 0;
+  await page.route('**/api/vetex/checkout', (route) => {
+    checkouts++;
+    return route.abort();
+  });
+  await page.route(`**/api/vetex/pix/${token}`, (route) =>
+    route.fulfill({
+      json: {
+        status: approved ? 'RECEIVED' : 'PENDING',
+        paid: approved,
+        amountCents: 13000,
+        pixExpiresAt: new Date(Date.now() + 15 * 60000).toISOString(),
+        pix: approved ? null : pending.pix,
+      },
+    }),
+  );
+  await page.goto(`/pix/${token}`);
+  await expect(page.getByText('PIX-VETEX-TEST', { exact: true })).toBeVisible();
+  await expect(
+    page.getByRole('img', { name: 'QR Code do seu pagamento PIX' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: /Adicionar.*replay/ }),
+  ).toHaveCount(0);
+  approved = true;
+  await page.getByRole('button', { name: 'Já paguei' }).click();
+  await expect(
+    page.getByRole('heading', { name: 'Pagamento confirmado.' }),
+  ).toBeVisible();
+  await expect(page.getByText('PIX-VETEX-TEST', { exact: true })).toHaveCount(
+    0,
+  );
+  expect(checkouts).toBe(0);
+});
+
+test('expired PIX link offers a new enrollment and hides the old QR', async ({
+  page,
+}) => {
+  await page.route(`**/api/vetex/pix/${token}`, (route) =>
+    route.fulfill({
+      json: {
+        status: 'EXPIRED',
+        paid: false,
+        amountCents: 13000,
+        pixExpiresAt: new Date(Date.now() - 60000).toISOString(),
+        pix: null,
+      },
+    }),
+  );
+  await page.goto(`/pix/${token}`);
+  await expect(
+    page.getByRole('heading', { name: 'PIX expirado.' }),
+  ).toBeVisible();
+  await expect(page.getByRole('img', { name: /QR Code/ })).toHaveCount(0);
+  await page.getByRole('link', { name: 'Voltar à inscrição' }).click();
+  await expect(page).toHaveURL('/inscricao');
+});
+
+test('both payment pages hide the QR at the deadline even when status polling fails', async ({
+  page,
+}) => {
+  await page.clock.install();
+  const expiresAt = new Date(Date.now() + 60000).toISOString();
+  let offline = false;
+  const reply = (publicPix: boolean) =>
+    offline
+      ? {
+          status: 503,
+          json: { message: 'Falha temporária ao consultar pagamento.' },
+        }
+      : {
+          json: {
+            ...(publicPix ? {} : pending),
+            status: 'PENDING',
+            paid: false,
+            amountCents: 13000,
+            pixExpiresAt: expiresAt,
+            pix: { ...pending.pix, expirationDate: expiresAt },
+          },
+        };
+  await page.route(`**/api/vetex/pix/${token}`, (route) =>
+    route.fulfill(reply(true)),
+  );
+  await page.route(`**/api/vetex/orders/${token}`, (route) =>
+    route.fulfill(reply(false)),
+  );
+  await page.goto(`/pix/${token}`);
+  await expect(page.getByText('PIX-VETEX-TEST', { exact: true })).toBeVisible();
+  offline = true;
+  await page.clock.fastForward(61000);
+  await expect(
+    page.getByRole('heading', { name: 'PIX expirado.' }),
+  ).toBeVisible();
+  await expect(page.getByText('PIX-VETEX-TEST', { exact: true })).toHaveCount(
+    0,
+  );
+
+  offline = false;
+  await page.goto(`/inscricao/${token}`);
+  await expect(
+    page.getByRole('heading', { name: 'PIX expirado.' }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole('link', { name: 'Abrir pagamento no Asaas' }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('link', { name: 'Iniciar nova tentativa' }),
+  ).toBeVisible();
+});
